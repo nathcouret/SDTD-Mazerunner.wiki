@@ -17,10 +17,10 @@ Spark permet de répondre à différents cas d'utilisations :
 ## Aspect fondamental
 
 Spark tourne au sein d'un cluster  :
-- Spark peut fonctionner de différentes façon au niveau de la gestion du cluster. Il pourra être en standalone ainsi se débrouiller de maniéres autonome ou alors être managé par les gestionnaires de cluster YARN ou Mesos. Dans un cluster qui contiendra on y trouvera un Master et plusieurs Workers. Dans cette configuration le master joue le role de distribuer les différentes traitement à effectuer aux différents Workers. Par ailleurs, si l'on souhaite être tolérants au pannes le cluster doit disposer d'un master en standby pour prévénir en cas de perte du premier master. Au fur et à mesure du traitement le master principale fait des sauvegardes dans le second master pour qu'il le master en stand-by soit capable de prendre le relais.
-- Spark permet de faire du traitement de maniéres distribué en répartissant le travaille sur différents noeuds.
-- Il se base sur un concept de Hadoop qui est Map Reduce. C'est un modéle de programation pour traiter de fortes volumétries. Map Reduce posséde plusieurs propriétes (équilibrage de charge, tolérance aux pannes, traitements distribués, traitement paralléle). Cela permet de découper la demande en plusieurs sous-problémes.
- - Spark offre les possibilités de faire persiter les données entre plusieurs machines (données stockées en mémoire et/ou sur disque).
+- Spark peut fonctionner de différentes façon au niveau de la gestion du cluster. Il pourra être en standalone ainsi se débrouiller de manières autonome ou alors être managé par les gestionnaires de cluster YARN ou Mesos. Dans un cluster qui contiendra on y trouvera un Master et plusieurs Workers. Dans cette configuration le master joue le role de distribuer les différentes traitement à effectuer aux différents Workers. Par ailleurs, si l'on souhaite être tolérant aux pannes le cluster doit disposer d'un master en standby pour prévenir en cas de perte du premier master. Au fur et à mesure du traitement le master principale fait des sauvegardes dans le second master pour qu'il le master en stand-by soit capable de prendre le relais.
+- Spark permet de faire du traitement de manières distribué en répartissant le travaille sur différents noeuds.
+- Il se base sur un concept de Hadoop qui est Map Reduce. C'est un modèle de programmation pour traiter de fortes volumétries. Map Reduce possède plusieurs propriétés (équilibrage de charge, tolérance aux pannes, traitements distribués, traitement parallèle). Cela permet de découper la demande en plusieurs problèmes.
+ - Spark offre les possibilités de faire persister les données entre plusieurs machines (données stockées en mémoire et/ou sur disque).
 
 ## Resilient Distributed Dataset
 
