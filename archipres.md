@@ -1,1 +1,1 @@
-[[docs/img/schema_architecture_global.jpg]]
+![](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/schema_architecture_global.jpg)
