@@ -12,6 +12,6 @@ GraphX est l'API de spark pour tout ce qui est traitement de graphes. GraphX ét
 
 ## Utilisation dans le cadre de ce projet
 
-L'algorithme d'exemple de ce projet utilise l'API Graphx afin de créer un graphe des données des musiques aimées par d'autres personnes et qui ont également aimé au moins une musique de l'utilisateur sur laquelle on réalise la requête Neo4j.
-L'utilisation des RDD (Resilient Distributed Dataset) pour la création des différents éléments du graphe ("vertices" pour les noeuds et "edges" pour les arêtes) nous permet d'utiliser des fonctions de collections (notamment ici pour récupérer les voisins des noeuds utilisateurs, donc les musiques qu'ils aiment).
-Le tableau retourné nous permet de récupérer un sample des musiques, qui représenteront les recommendations faites à l'utilisateur de la requête.
+- L'algorithme d'exemple de ce projet utilise l'API Graphx afin de créer un graphe des données des musiques aimées par d'autres personnes et qui ont également aimé au moins une musique de l'utilisateur sur laquelle on réalise la requête Neo4j.
+- L'utilisation des RDD (Resilient Distributed Dataset) pour la création des différents éléments du graphe ("vertices" pour les noeuds et "edges" pour les arêtes) nous permet d'utiliser des fonctions de collections (notamment ici pour récupérer les voisins des noeuds utilisateurs, donc les musiques qu'ils aiment).
+- Le tableau retourné nous permet de récupérer un sample des musiques, qui représenteront les recommendations faites à l'utilisateur de la requête.
