@@ -1,4 +1,4 @@
-Welcome to the SDTD-Mazerunner wiki!
+![efefez](https://i.imgur.com/53nKixr.png)Welcome to the SDTD-Mazerunner wiki!
 
 Stack:
 - [Spark](https://github.com/Ataww/SDTD-Mazerunner/wiki/spark)
