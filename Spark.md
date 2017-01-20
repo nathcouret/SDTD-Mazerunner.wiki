@@ -41,3 +41,10 @@ Trie de 100 TB de données de maniéres distribué :
 - Spark :
   * Temps de calcule : 23 minutes
   * Configuration : 206 noeuds (6592 cores)
+
+## Utilisation dans le cadre du projet
+
+- Un job Spark, qui sera démarré par un orchestrateur Spark, va réaliser une sélection des musiques qui seront recommandées à un utilisateur cible d'une requête. Ce job récupère d'un filesystem basé sur HDFS un fichier résultat d'une requête: celle-ci va chercher les musiques aimées par d'autres personnes et qui ont également aimées au moins une musique de l'utilisateur cible.
+- On parse les différentes données du fichier récupéré
+- On utilise la fonction map des collections Spark pour sauvegarder en mémoire les noeuds et les arêtes que l'on va utiliser pour la création d'un graphe (sur lequel on effectuera nos algorithmes, voir partie Graphx).
+- Une fois les traitements réalisés, on crée un fichier résultat contenant les id des titres recommandés pour l'utilisateur cible, et on l'envoie sur notre filesystem HDFS.  
