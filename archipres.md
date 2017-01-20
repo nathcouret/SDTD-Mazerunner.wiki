@@ -1,1 +1,1 @@
-[[docs/img/schema_architecture_global]]
+[[docs/img/schema_architecture_global.jpg]]
