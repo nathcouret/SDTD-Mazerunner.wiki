@@ -26,3 +26,7 @@ RabbitMQ propose les différents cas d'utilisation :
 * **Publish-subscribe** : Les applications consommatrices des messages s'abonnent à un channel correspondant à une catégorie de messages qu’elles veulent recevoir. Tous les messages du channel restent disponibles tant que tous les abonnés ne les ont pas lu ;
 * **Work queue** : Une application remplit une file de job à exécuter. Des serveurs viennent récupérer ces tâches pour les réaliser.
 * **Routing** : Les messages sont distribués dans les queues en fonction de leur type.
+
+## Infrastructure mise ne place
+
+![](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/rabbitmq-infra.png)
