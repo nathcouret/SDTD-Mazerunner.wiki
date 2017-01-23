@@ -53,3 +53,6 @@ Installation du client :
 
 * accés via API python avec l'URI du cluster `hdfs://...`
 
+## Infrastructure
+
+![HDFS_Infrastructure](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/HDFS_infrastructure.png)
