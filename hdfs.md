@@ -1,6 +1,6 @@
 # HDFS - Hadoop Distributed File System
 
-Version utilisée : **2.7.3** en Standalone (Ni YARN, ni MR)
+Version utilisée : **2.7.3** en Standalone (sans YARN, ni MapReduce)
 
 ## Présentation générale
 
@@ -13,8 +13,13 @@ Les fichiers sont divisés en blocs de taille élémentaire. Ces blocs sont dupl
 
 ## Fonctionnalités
 
-*
-*
+* **Scalabilité verticale et horizontale** : sur des configurations hétérogènes
+
+* **Fiable et tolérant à la panne** : des DataNodes par défaut, des NameNodes avec de la configuration supplémentaire
+
+* **Intégrité des données** : les checksums sont périodiquement vérifiées pour détecter des blocs corrompus, et le cas échéant, dupliquer les originaux.
+
+* **Localité des données** : possible avec YARN et MapReduce
 
 ## Architecture fonctionnelle dans Mazerunner
 
