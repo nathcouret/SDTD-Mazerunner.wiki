@@ -7,3 +7,5 @@
   * [RabbitMQ](https://github.com/Ataww/SDTD-Mazerunner/wiki/rabbitmq)
 * Architecture
   * [Présentation](https://github.com/Ataww/SDTD-Mazerunner/wiki/archipres)
+  * [Gestion des pannes](https://github.com/Ataww/SDTD-Mazerunner/wiki/resilience)
+
