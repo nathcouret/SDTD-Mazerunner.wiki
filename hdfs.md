@@ -6,10 +6,19 @@ Version utilisée : **2.7.3** en Standalone (sans YARN, ni MapReduce)
 
 HDFS est un système de fichiers distribué. Il est constitué essentiellement de :
 
-* Un NameNode. Il stocke les méta-données du système de fichiers et reçoit les requêtes client.
-* Des DataNodes. Ils stockent les données. 
+* Un **NameNode**. Il stocke les méta-données du système de fichiers et reçoit les requêtes client.
+* Des **DataNodes**. Ils stockent les données. 
 
-Les fichiers sont divisés en blocs de taille élémentaire. Ces blocs sont dupliqués sur les différents DataNodes. Chauque DataNode envoit régulièrement au NameNode des HeartBeats et des BlockReports (liste des blocs stockés sur le DataNode). Le NameNode fait la translation entre un fichier et les blocs qui le constituent, et les DataNodes possédant ces blocs.
+Les fichiers sont divisés en blocs de taille élémentaire. Ces blocs sont dupliqués sur les différents DataNodes. Chauque DataNode envoit régulièrement au NameNode des *HeartBeats* et des *BlockReports* (liste des blocs stockés sur le DataNode). Le NameNode fait la translation entre un fichier et les blocs qui le constituent, et les DataNodes possédant ces blocs.
+
+Les **pannes** possibles :
+
+* Crash d'un DataNode
+* Crash d'un NameNode. Pour contrer, on utilise HDFS High Availability + automatic failover. 
+* Network partition !!
+
+La partition du réseau, même avec HDFS High Availability, peut rendre des blocs indisponibles ou encore rendre le cluster complétement indisponible, par une séparation des NameNodes du reste du cluster. La *meilleure* solution, augmenter la duplication.
+
 
 ## Fonctionnalités
 
@@ -49,16 +58,6 @@ $ sudo monit status
 
 Le Quorum ZooKeeper est surveillé par l'intermédiaire de script/global_server.
 
-## Pannes :
-
-3 types de pannes :
-
-* NameNode failure
-
-* DataNode failure
-	rmq : DataNode déclaré mort après 10min (par défaut) sans HeartBeat
-
-* Network partition
 
 ## Infrastructure
 
