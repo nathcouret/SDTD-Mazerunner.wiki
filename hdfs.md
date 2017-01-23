@@ -23,10 +23,6 @@ Pour maintenir la consistence du cluster :
 
 * Les ZKFailoverControllers sont des démons surveillant les NameNodes. Ils sont présents sur les machines des NameNodes et se chargent de les représenter auprés du Quorum ZooKeeper et de passer le Standby NameNode en Active.
 
-
-Pour diminuer le temps d'indisponibilité, les DataNodes envoient leur HeartBeat et les BlockReports aux 2 NameNodes. 
-
-
 ### Monitoring
 
 
