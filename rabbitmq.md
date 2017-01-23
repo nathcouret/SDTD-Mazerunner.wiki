@@ -50,9 +50,10 @@ Sur les deux machines rabbitmq-1 et rabbitmq-2 un Monit est installé. Il survei
 * **rabbitmq-1** : rabbitmq-server et haproxy ;
 * **rabbitmq-2** : rabbitmq-server.
 
-De plus, une interface de management est disponible. Elle permet de voir plusieurs paramètre concernant le cluster:
+De plus, une interface de management est disponible. Elle permet de voir plusieurs paramètres concernant le cluster:
 * état du cluster ;
 * queue/exhange en cours ;
+* connections en cours ;
 * activité en lecture et écriture ;
 * poster/lire des messages ;
 * etc ...
@@ -61,4 +62,3 @@ Cette est disponible via l'url http://[rabbitmq-1|rabbitmq-2]:15672
 ### Déploiement
 
 Le déploiement des serveurs, du HaProxy et du Monit est totalement automatisé ey est assuré par des scripts python. Le déroulement de la phase de déploiement est la suivante :
-
