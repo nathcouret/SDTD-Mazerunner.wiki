@@ -57,8 +57,15 @@ De plus, une interface de management est disponible. Elle permet de voir plusieu
 * activité en lecture et écriture ;
 * poster/lire des messages ;
 * etc ...
+
 Cette est disponible via l'url http://[rabbitmq-1|rabbitmq-2]:15672
 
 ### Déploiement
 
-Le déploiement des serveurs, du HaProxy et du Monit est totalement automatisé ey est assuré par des scripts python. Le déroulement de la phase de déploiement est la suivante :
+Le déploiement des serveurs, du HaProxy et du Monit est totalement automatisé et est assuré par des scripts python. Le déroulement de cette phase est la suivante :
+
+![](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/rabbitmq_deploy.png)
+
+**Remarque:**
+* La récupération du Erlang cookie de rabbitmq-1 par rabbitmq-2 est une condition nécessaire pour permettre la formation du cluster.
+* La configuration des utilisateurs est des paramètres de réplication n'est obligatoire que sur un serveur. En effet, lors de la création du cluster les serveurs se synchronisent.
