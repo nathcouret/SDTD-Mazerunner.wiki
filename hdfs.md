@@ -6,7 +6,9 @@ HDFS est un système de fichiers distribué, redondant et fiable. Il est toléra
 HDFS fait partie du framework Hadoop (HDFS, YARN, MR). Dans le cadre de la stack Mazerunner, YARN ne sera pas utilisé et Spark sera directement sur HDFS (Standalone Mode).
 Version utilisée : 2.7.3
 
-## Eléments d'architecture
+## Architecture fonctionnelle
+
+![hdfs_functional_view.png](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/hdfs_functional_view.png)
 
 Un cluster HDFS est composé d'un **NameNode** et de **DataNodes**.
 Les fichiers sont divisés en blocs, qui sont répliqués sur les DataNodes.
