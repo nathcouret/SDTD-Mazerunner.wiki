@@ -52,4 +52,8 @@ Trie de 100 TB de données de maniéres distribué :
 ## Infrastructure mise en place
 
 ![](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/spark-infra.png)
+
+### Haute disponibilité
+
+Pour permettre à notre cluster spark d'être résilient on va s'appuyer sur l'outils zookeeper. Il va nous permettre d'élire un leader entre les deux spark. Ainsi dans le cas où un leader meurt zookeeper se chargeras de basculer sur le second master spark en étant à jour le second master selon l'état du premier master. Cette opération de basculement entre les deux master peut prendre 1 à 2 minutes (le temps de détecter que le master spart est meurt et de mettre à jour l'état du second). Au niveau des workers spark gère lui même l'aspect resilience. Car comme dit plus haut si un worker tombe l'opération qui était en Corus d'exécutions dessus seras lancé sur un nouveau worker par l'intermédiaire du master spark.
   
