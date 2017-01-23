@@ -25,6 +25,9 @@ Pour maintenir la consistence du cluster :
 
 ### Monitoring
 
+Chaque instance de processus est surveillée à l'aide de Monit, qui assure le rétablissement des processus en cas de crash.
+
+Le Quorum ZooKeeper est surveillé par l'intermédiaire de script/global_server.
 
 
 
