@@ -41,11 +41,24 @@ L'accès au service de RabbitMQ est sécurisé par des crédentials. Deux utilis
 
 ###  Répartition de charge / DNS
 
-Malgré la présence d'un cluster RabbitMQ, un client qui souhaite poster/récupérer un message doit quand même spécifié le serveur sur lequel il doit se connecter. Pour supprimer au sein des clients l'intelligence de se connecter sur un serveur A ou B suivant les machines disponibles, nous avons mis en place un load balancer. Ce dernier à la responsabilité de rediriger et répartir les requêtes en fonction des machines disponibles qu'il connait. Ainsi, les clients ne se posent plus de questions. Ils n'ont a connaître qu'une seule adresse/port.
+Malgré la présence d'un cluster RabbitMQ, un client qui souhaite poster/récupérer un message doit quand même spécifié le serveur sur lequel il doit se connecter. Pour supprimer au sein des clients l'intelligence de se connecter sur un serveur A ou B suivant les machines disponibles, nous avons mis en place un load balancer, ici HaProxy. Ce dernier à la responsabilité de rediriger et répartir les requêtes en fonction des machines disponibles qu'il connait. Ainsi, les clients ne se posent plus de questions. Ils n'ont a connaître qu'une seule adresse/port.
 Bien sur ce choix technique est critiquable. En effet, si la machine qui héberge le load balancer tombe nous aurons une indisponibilité de service. Mais c'est un choix que nous avons fait pour décharger les clients de la problématique décrite plus haut.
 
 ### Monitoring
 
-Sur les deux machines rabbitmq-1 et rabbitmq-2 un monit est installé. Il surveille l'états de certains services et est capable, lorsqu'il le détecte, de redémarrer les services qui seraient potentiellement hors service. La configuration de la surveillance est la suivante :
+Sur les deux machines rabbitmq-1 et rabbitmq-2 un Monit est installé. Il surveille l'états de certains services et est capable, lorsqu'il le détecte, de redémarrer les services qui seraient potentiellement hors service. La configuration de la surveillance est la suivante :
 * **rabbitmq-1** : rabbitmq-server et haproxy ;
 * **rabbitmq-2** : rabbitmq-server.
+
+De plus, une interface de management est disponible. Elle permet de voir plusieurs paramètre concernant le cluster:
+* état du cluster ;
+* queue/exhange en cours ;
+* activité en lecture et écriture ;
+* poster/lire des messages ;
+* etc ...
+Cette est disponible via l'url http://[rabbitmq-1|rabbitmq-2]:15672
+
+### Déploiement
+
+Le déploiement des serveurs, du HaProxy et du Monit est totalement automatisé ey est assuré par des scripts python. Le déroulement de la phase de déploiement est la suivante :
+
