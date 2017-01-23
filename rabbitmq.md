@@ -31,7 +31,7 @@ RabbitMQ propose les différents cas d'utilisation :
 
 ![](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/rabbitmq-infra.png)
 
-### High availability 
+### Haute disponibilité
 
 Pour se prémunir d'une éventuelle panne d'un serveur RabbitMQ et pour garantir une disponibilité du service RabbitMQ propose un système de cluster. Dans notre application deux serveurs RabbitMQ forme un cluster. La réplication des queues de message peut être configurée. Dans notre cas nous avons fait le choix du répliquer par défaut toutes les queues présentes. 
 
@@ -39,4 +39,9 @@ Pour se prémunir d'une éventuelle panne d'un serveur RabbitMQ et pour garantir
 
 L'accès au service de RabbitMQ est sécurisé par des crédentials. Deux utilisateurs existent : spark_user et neo4j_user. Les services souhaitant publié des messages au sein du cluster doivent obligatoirement être authentifié auprès de ce dernier. Dans le cas contraire, la requête est rejetée. Là encore les droits applicable sur les utilisateurs peuvent être configuré (droit en lecture, droit en écriture, type de queue, espace virtuel, etc...). Dans notre application nous n'avons pas configuré de droit spécifique car un isolement plus fin n'était pas pertinent.
 
-###  
+###  Répartition de charge / DNS
+
+Malgré la présence d'un cluster RabbitMQ, un client qui souhaite poster/récupérer un message doit quand même spécifié le serveur sur lequel il doit se connecter. Pour supprimer au sein des clients l'intelligence de se connecter sur un serveur A ou B suivant les machines disponibles, nous avons mis en place un load balancer. Ce dernier à la responsabilité de rediriger et répartir les requêtes en fonction des machines disponibles qu'il connait. Ainsi, les clients ne se posent plus de questions. Ils n'ont a connaître qu'une seule adresse/port.
+Bien sur ce choix technique est critiquable. En effet, si la machine qui héberge le load balancer tombe nous aurons une indisponibilité de service. Mais c'est un choix que nous avons fait pour décharger les clients de la problématique décrite plus haut.
+
+### Monitoring
