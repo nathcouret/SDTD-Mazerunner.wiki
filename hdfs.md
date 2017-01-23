@@ -27,12 +27,12 @@ Pour maintenir la consistence du cluster :
 
 Chaque instance de processus est surveillée à l'aide de Monit, qui assure le rétablissement des processus en cas de crash.
 
+Pour voir le status des processus, par l'interface web <server-address>:2812 ou se connecter via cli  :
+```
+$ sudo monit status
+```
+
 Le Quorum ZooKeeper est surveillé par l'intermédiaire de script/global_server.
-
-
-
-Un cluster HDFS est composé d'un **NameNode** et de **DataNodes**.
-Les fichiers sont divisés en blocs, qui sont répliqués sur les DataNodes.
 
 ### Le NameNode :
 * centralisé, gère les métadonnées et le namespace.
@@ -45,15 +45,13 @@ Les fichiers sont divisés en blocs, qui sont répliqués sur les DataNodes.
 * envoient régulièrement des **HeartBeats** au NameNode.
 * envoient la liste des blocs stockés: **BlockReport**
 
-## failures
+## Failures
 
-### 3 types de pannes:
-1 NameNode failure :
-
-2 DataNode failure :
-	DataNode déclaré mort après 10min (par défaut) sans HeartBeat
-
-3 Network partition :
+3 types de pannes :
+1. NameNode failure
+2. DataNode failure
+	rmq : DataNode déclaré mort après 10min (par défaut) sans HeartBeat
+3. Network partition
 
 ### Pour tester les pannes:
 1 Trouver le pid du daemon concerné :
