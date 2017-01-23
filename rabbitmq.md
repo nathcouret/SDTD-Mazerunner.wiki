@@ -45,3 +45,6 @@ Malgré la présence d'un cluster RabbitMQ, un client qui souhaite poster/récup
 Bien sur ce choix technique est critiquable. En effet, si la machine qui héberge le load balancer tombe nous aurons une indisponibilité de service. Mais c'est un choix que nous avons fait pour décharger les clients de la problématique décrite plus haut.
 
 ### Monitoring
+
+Sur les deux machines rabbitmq-1 et rabbitmq-2 un monit est installé. Il surveille l'états de certains services et est capable, lorsqu'il le détecte, de redémarrer les services qui seraient potentiellement hors service. La configuration de la surveillance est la suivante :
+* **rabbitmq-1** : 
