@@ -26,7 +26,7 @@ RabbitMQ propose les différents cas d'utilisation :
 * **Work queue** : Une application remplit une file de job à exécuter. Des serveurs viennent récupérer ces tâches pour les réaliser.
 * **Routing** : Les messages sont distribués dans les queues en fonction de leur type.
 
-Pour comprendre comment fonctionne RabbitMQ il y a deux concepts à comprendre :
+La compréhension de RabbitMQ se limite à deux concept :
 * **la queue** : c'est une file virtuelle de type FIFO dans laquelle des clients vont venir déposer ou récupérer des messages.
 * **l'exchange** : c'est une sorte de routeur qu'un émetteur va créer et dans lequel il va déposer des messages. Sa fonction de routeur réside dans le fait que l'on peut configuré la manière dont il va diffuser les messages. Par exemple, je fais suivre tout les messages de type "error" dans toutes les queues dont le nom correspond au partern "\*error\*".
 
