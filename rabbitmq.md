@@ -21,11 +21,16 @@ RabbitMQ propose les fonctionnalités suivantes :
 ## Principes de fonctionnement
 
 RabbitMQ propose les différents cas d'utilisation :
-
 * **Point à point** : Une seule application productrice et une seule consommatrice. Le message est retiré de la file d’attente lorsque le consommateur l’a lu ;
 * **Publish-subscribe** : Les applications consommatrices des messages s'abonnent à un channel correspondant à une catégorie de messages qu’elles veulent recevoir. Tous les messages du channel restent disponibles tant que tous les abonnés ne les ont pas lu ;
 * **Work queue** : Une application remplit une file de job à exécuter. Des serveurs viennent récupérer ces tâches pour les réaliser.
 * **Routing** : Les messages sont distribués dans les queues en fonction de leur type.
+
+Pour comprendre comment fonctionne RabbitMQ il y a deux concepts à comprendre :
+* **la queue** : c'est une file virtuelle de type FIFO dans laquelle des clients vont venir déposer ou récupérer des messages.
+* **l'exchange** : c'est une sorte de routeur qu'un émetteur va créer et dans lequel il va déposer des messages. Sa fonction de routeur réside dans le fait que l'on peut configuré la manière dont il va diffuser les messages. Par exemple, je fais suivre tout les messages de type "error" dans toutes les queues dont le nom correspond au partern *error*.
+
+Dans les faits, les émetteurs créent des exchanges dans lesquelles ils publient des messages. Les récepteurs eux, viennent branché des queues aux exchanges pour récupérer les messages.
 
 ## Infrastructure mise en place
 
@@ -66,6 +71,9 @@ Le déploiement des serveurs, du HaProxy et du Monit est totalement automatisé 
 
 ![](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/rabbitmq_deploy.png)
 
-**Remarque:**
+**Remarques:**
 * La récupération du Erlang cookie de rabbitmq-1 par rabbitmq-2 est une condition nécessaire pour permettre la formation du cluster.
 * La configuration des utilisateurs est des paramètres de réplication n'est obligatoire que sur un serveur. En effet, lors de la création du cluster les serveurs se synchronisent.
+
+### Rôle applicatif
+
