@@ -6,7 +6,7 @@ HDFS est un système de fichiers distribué, redondant et fiable. Il est toléra
 HDFS fait partie du framework Hadoop (HDFS, YARN, MR). Dans le cadre de la stack Mazerunner, YARN ne sera pas utilisé et Spark sera directement sur HDFS (Standalone Mode).
 Version utilisée : 2.7.3
 
-## Architecture fonctionnelle
+## Architecture fonctionnelle dans Mazerunner
 
 ![hdfs_functional_view.png](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/hdfs_functional_view.png)
 
@@ -27,7 +27,7 @@ Pour maintenir la consistence du cluster :
 
 Chaque instance de processus est surveillée à l'aide de Monit, qui assure le rétablissement des processus en cas de crash.
 
-Pour voir le status des processus, par l'interface web <server-address>:2812 ou se connecter via cli  :
+Pour voir le status des processus, par l'interface web de monit (server-address:2812, admin:admin) ou se connecter via cli  :
 ```
 $ sudo monit status
 ```
@@ -45,34 +45,13 @@ Le Quorum ZooKeeper est surveillé par l'intermédiaire de script/global_server.
 * envoient régulièrement des **HeartBeats** au NameNode.
 * envoient la liste des blocs stockés: **BlockReport**
 
-## Failures
+## Pannes :
 
 3 types de pannes :
 1. NameNode failure
 2. DataNode failure
 	rmq : DataNode déclaré mort après 10min (par défaut) sans HeartBeat
 3. Network partition
-
-### Pour tester les pannes:
-1 Trouver le pid du daemon concerné :
-
-    $ jps
-
-2 Terminer brutalement :
-
-    $ sudo kill -9 <pid>
-
-(à wrap dans un script à lancer dps la machine "manager")
-
-## Intégration
-Installation du client :
-* Installation classique d'Hadoop
-* Copie des fichiers de configuration du cluster /etc/hadoop/
-* accés via CLI : 
-
-    $ hdfs dfs <commande>
-
-* accés via API python avec l'URI du cluster `hdfs://...`
 
 ## Infrastructure
 
