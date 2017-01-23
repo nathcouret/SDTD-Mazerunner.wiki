@@ -27,6 +27,16 @@ RabbitMQ propose les différents cas d'utilisation :
 * **Work queue** : Une application remplit une file de job à exécuter. Des serveurs viennent récupérer ces tâches pour les réaliser.
 * **Routing** : Les messages sont distribués dans les queues en fonction de leur type.
 
-## Infrastructure mise ne place
+## Infrastructure mise en place
 
 ![](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/rabbitmq-infra.png)
+
+### High availability 
+
+Pour se prémunir d'une éventuelle panne d'un serveur RabbitMQ et pour garantir une disponibilité du service RabbitMQ propose un système de cluster. Dans notre application deux serveurs RabbitMQ forme un cluster. La réplication des queues de message peut être configurée. Dans notre cas nous avons fait le choix du répliquer par défaut toutes les queues présentes. 
+
+### Sécurité
+
+L'accès au service de RabbitMQ est sécurisé par des crédentials. Deux utilisateurs existent : spark_user et neo4j_user. Les services souhaitant publié des messages au sein du cluster doivent obligatoirement être authentifié auprès de ce dernier. Dans le cas contraire, la requête est rejetée. Là encore les droits applicable sur les utilisateurs peuvent être configuré (droit en lecture, droit en écriture, type de queue, espace virtuel, etc...). Dans notre application nous n'avons pas configuré de droit spécifique car un isolement plus fin n'était pas pertinent.
+
+###  
