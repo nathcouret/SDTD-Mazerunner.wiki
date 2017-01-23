@@ -28,9 +28,9 @@ RabbitMQ propose les différents cas d'utilisation :
 
 Pour comprendre comment fonctionne RabbitMQ il y a deux concepts à comprendre :
 * **la queue** : c'est une file virtuelle de type FIFO dans laquelle des clients vont venir déposer ou récupérer des messages.
-* **l'exchange** : c'est une sorte de routeur qu'un émetteur va créer et dans lequel il va déposer des messages. Sa fonction de routeur réside dans le fait que l'on peut configuré la manière dont il va diffuser les messages. Par exemple, je fais suivre tout les messages de type "error" dans toutes les queues dont le nom correspond au partern *error*.
+* **l'exchange** : c'est une sorte de routeur qu'un émetteur va créer et dans lequel il va déposer des messages. Sa fonction de routeur réside dans le fait que l'on peut configuré la manière dont il va diffuser les messages. Par exemple, je fais suivre tout les messages de type "error" dans toutes les queues dont le nom correspond au partern "\*error\*".
 
-Dans les faits, les émetteurs créent des exchanges dans lesquelles ils publient des messages. Les récepteurs eux, viennent branché des queues aux exchanges pour récupérer les messages.
+Dans les faits, les émetteurs créent des exchanges dans lesquelles ils publient des messages. Les récepteurs eux, viennent brancher des queues aux exchanges pour récupérer les messages.
 
 ## Infrastructure mise en place
 
@@ -77,3 +77,6 @@ Le déploiement des serveurs, du HaProxy et du Monit est totalement automatisé 
 
 ### Rôle applicatif
 
+Dans notre application, RabbitMQ fait le lien entre les demandes de recommandation pour un utilisateur faites par *Mazerunner API* et le calcul de la recommandation calculer par *orchestrator/jobSpark*. Il y a donc 2 exchanges et 2 queues (jobs_to_do et jobs_done). Le schéma suivant résume son rôle:
+
+![](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/rabbitmq_role.png) 
