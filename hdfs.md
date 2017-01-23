@@ -1,10 +1,20 @@
 # HDFS - Hadoop Distributed File System
 
-## Présentation
+Version utilisée : **2.7.3** en Standalone (Ni YARN, ni MR)
 
-HDFS est un système de fichiers distribué, redondant et fiable. Il est tolérant aux fautes, par conception.
-HDFS fait partie du framework Hadoop (HDFS, YARN, MR). Dans le cadre de la stack Mazerunner, YARN ne sera pas utilisé et Spark sera directement sur HDFS (Standalone Mode).
-Version utilisée : 2.7.3
+## Présentation générale
+
+HDFS est un système de fichiers distribué. Il est constitué essentiellement de :
+
+* Un NameNode. Il stocke les méta-données du système de fichiers et reçoit les requêtes client.
+* Des DataNodes. Ils stockent les données. 
+
+Les fichiers sont divisés en blocs de taille élémentaire. Ces blocs sont dupliqués sur les différents DataNodes. Chauque DataNode envoit régulièrement au NameNode des HeartBeats et des BlockReports (liste des blocs stockés sur le DataNode). Le NameNode fait la translation entre un fichier et les blocs qui le constituent, et les DataNodes possédant ces blocs.
+
+## Fonctionnalités
+
+*
+*
 
 ## Architecture fonctionnelle dans Mazerunner
 
@@ -34,24 +44,16 @@ $ sudo monit status
 
 Le Quorum ZooKeeper est surveillé par l'intermédiaire de script/global_server.
 
-### Le NameNode :
-* centralisé, gère les métadonnées et le namespace.
-* reçoit les requêtes client.
-* est un *single point of failure*. Il peut être dédoublé (cf **Secondary NameNode** et **HA**)
-
-### Les DataNodes :
-* stockent les blocs.
-* n'ont aucune connaissance des fichiers d'origine.
-* envoient régulièrement des **HeartBeats** au NameNode.
-* envoient la liste des blocs stockés: **BlockReport**
-
 ## Pannes :
 
 3 types de pannes :
-1. NameNode failure
-2. DataNode failure
+
+* NameNode failure
+
+* DataNode failure
 	rmq : DataNode déclaré mort après 10min (par défaut) sans HeartBeat
-3. Network partition
+
+* Network partition
 
 ## Infrastructure
 
