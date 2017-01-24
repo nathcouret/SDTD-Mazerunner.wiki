@@ -2,15 +2,15 @@
 
 ## Présentation générale
 
-De manière globale, en plus des différents outils utilisés pour la résilience telle que zookeeper ou haproxy, cette stack dispose d'un serveur globale pour la gestion des pannes. Ce serveur va avoir pour rôle de lancer de manière période des vérifications de status des différents service. Selon les résultats obtenue, le service pourra être redémarré ou même installé sur une nouvelle machine.
-De plus pour permettre un suivie facile des erreurs de fonctionnement des status, un mail est envoyé dés lors qu'une erreur est détecté. Dans le message du mail est indiqué si l'erreur à put être solutionné de maniére automatique.
+De manière globale, en plus des différents outils utilisés pour la résilience telle que Zookeeper ou HAproxy, cette stack dispose d'un serveur global pour la gestion des pannes. Ce serveur va avoir pour rôle de lancer de manière périodique des vérifications de statuts des différents services deployés. Selon les résultats obtenus, le service pourra être redémarré ou même installé sur une nouvelle machine.
+De plus pour permettre un suivi facile des erreurs de fonctionnement des statuts, un mail est envoyé dès lors qu'une erreur est détectée. Dans le message du mail est indiqué si l'erreur a pu être résolue de manière automatique.
 
 ## Infrastructure mise en place
 
 ![](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/resilience-infra.png)
 
-## Interface suivie de status
+## Interface de suivi des statuts
 
-En s'appuyant sur cette outils de gestion de status, une interface web a été implémentée. Elle permet de démarrer ou arrêter un service au travers d'un bouton, déplus il affiche le status des différentes services qui sont actuellement installés.
+En s'appuyant sur cette outil de gestion de statuts, une interface web a été implémentée. Elle permet de démarrer ou d'arrêter un service au travers d'un simple bouton. De plus, il affiche le statuts des différents services qui sont actuellement installés.
 
 ![](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/webapp_resilience.png)
