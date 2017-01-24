@@ -60,11 +60,13 @@ Le Quorum ZooKeeper est surveillé par l'intermédiaire de script/global_server.
 
 
 ## Infrastructure
-
+Les différents services liés à l'outil HDFS sont déployés de la sorte sur nos machines
 ![HDFS_Infrastructure](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/HDFS_infrastructure.png)
 
-## Déploiement
+Rq: Le nombre de machines que nous utilisons nous a contraint à placer des services différents sur les mêmes machines, ce qui n'est pas à reproduire dans une réelle application en production dans un soucis de tolérance aux pannes.
 
+## Déploiement
+Le déploiement des machines HDFS est automatisé dans des scripts Python et suit la logique suivante:
 ![HDFS_deployment](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/HDFS_deployment.png)
 
 ## Rôle applicatif
