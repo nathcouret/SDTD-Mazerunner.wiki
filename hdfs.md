@@ -69,3 +69,6 @@ Le Quorum ZooKeeper est surveillé par l'intermédiaire de script/global_server.
 
 ## Rôle applicatif
 
+HDFS permet la circulation des données tout au long du processus. Il stocke temporairement les données à traiter pour le calcul des recommendations d'un utilisateur ainsi que le résultat du calcul. 
+
+![HDFS_role](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/HDFS_role.png)
