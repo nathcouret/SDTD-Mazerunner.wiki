@@ -8,4 +8,5 @@
 * Architecture
   * [Présentation](https://github.com/Ataww/SDTD-Mazerunner/wiki/archipres)
   * [Gestion des pannes](https://github.com/Ataww/SDTD-Mazerunner/wiki/resilience)
+  * [Limitations & problèmes](https://github.com/Ataww/SDTD-Mazerunner/wiki/Limitations-&-probl%C3%A8mes)
 
