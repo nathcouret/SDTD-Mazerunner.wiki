@@ -11,6 +11,6 @@ De plus pour permettre un suivi facile des erreurs de fonctionnement des statuts
 
 ## Interface de suivi des statuts
 
-En s'appuyant sur cette outil de gestion de statuts, une interface web a été implémentée. Elle permet de démarrer ou d'arrêter un service au travers d'un simple bouton. De plus, il affiche le statuts des différents services qui sont actuellement installés.
+En s'appuyant sur cette outil de gestion de statuts, une interface web a été implémentée. Elle permet de démarrer ou d'arrêter un service au travers de simples boutons (Start et Stop). De plus, il affiche le statuts des différents services qui sont actuellement installés.
 
 ![](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/webapp_resilience.png)
