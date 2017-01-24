@@ -6,7 +6,7 @@
   * [HDFS](https://github.com/Ataww/SDTD-Mazerunner/wiki/hdfs)
   * [RabbitMQ](https://github.com/Ataww/SDTD-Mazerunner/wiki/rabbitmq)
 * Architecture
-  * [Présentation](https://github.com/Ataww/SDTD-Mazerunner/wiki/archipres)
+  * [Présentation](https://github.com/Ataww/SDTD-Mazerunner/wiki/Pr%C3%A9sentation-de-l'architecture)
   * [Gestion des pannes](https://github.com/Ataww/SDTD-Mazerunner/wiki/resilience)
   * [Limitations & problèmes](https://github.com/Ataww/SDTD-Mazerunner/wiki/Limitations-&-probl%C3%A8mes)
 
