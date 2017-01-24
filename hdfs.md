@@ -15,7 +15,7 @@ Les **pannes** possibles :
 
 * Crash d'un DataNode
 * Crash d'un NameNode. Pour contrer, on utilise HDFS High Availability + automatic failover. 
-* Network partition !!
+* Network partition
 
 La partition du réseau, même avec HDFS High Availability, peut rendre des blocs indisponibles ou encore rendre le cluster complétement indisponible, par une séparation des NameNodes du reste du cluster. La *meilleure* solution, augmenter la réplication des éléments.
 
