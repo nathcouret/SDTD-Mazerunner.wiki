@@ -66,3 +66,6 @@ Le Quorum ZooKeeper est surveillé par l'intermédiaire de script/global_server.
 ## Déploiement
 
 ![HDFS_deployment](https://github.com/Ataww/SDTD-Mazerunner/blob/master/docs/img/HDFS_deployment.png)
+
+## Rôle applicatif
+
