@@ -9,7 +9,3 @@ La solution évidente serait donc d'augmenter le nombre de machines dédiée pou
 ## Déploiement
 
 Le déploiement se base sur une série de scripts Python. Or ces scripts sont exécutés de manière séquentielle, et bien que le temps de déploiement reste raisonnable il est possible de l'améliorer en exécutant le déploiement en parallèle pour chaque machine. Etant donné que le déploiement actuel fonctionne nous avons préféré ne pas apporter des modifications si importantes, mais cela reste une piste d'amélioration possible avec des frameworks comme Fabric.
-
-## Scala
-
-Un autre problème que nous avons rencontré lors de ce projet fut le développement de l'application en Scala exécutée sur Spark. En effet nous avons utilisé l'outil sbt (Scala Build Tool) et plus précisément le plugin SBT Assembly qui permet de générer automatiquement des jars avec toutes les dépendances nécessaires. Cependant le plugin est encore peu mature et s'est révélé capricieux à exploiter. De plus nous avons passé beaucoup de temps à corriger des erreurs liées à notre méconnaissances du language Scala et à son interaction avec Spark. 
